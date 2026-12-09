@@ -11,7 +11,12 @@ public:
     long long mostPoints(vector<vector<int>>& q) {
         int n=q.size();
         int m=q[0].size();
-        vector<long long>dp(n+1,-1);
-        return solve(q,0,dp);
+        vector<long long>dp(n+1,0);
+        for(int i=0; i<n; i++){
+            dp[i+1]=max(dp[i+1],dp[i]);
+            int next=min(n,i+q[i][1]+1);
+            dp[next]=max(dp[next],dp[i]+q[i][0]);
+        }
+        return dp[n];
     }
 };
