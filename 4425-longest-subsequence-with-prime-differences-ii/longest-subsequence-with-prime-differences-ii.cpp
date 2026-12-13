@@ -18,7 +18,7 @@ public:
         if(i>=n) return 0;
         if(dp[i][prev+1]!=-1) return dp[i][prev+1];
         int take=0;
-        if(prev==-1||prime[abs(nums[i]-nums[prev])]){
+        if(prev==-1||prime[abs(nums[i]-nums[prev])]==true){
             take=1+solve(i+1,i,nums,dp);
         }
         int notTake=solve(i+1,prev,nums,dp);
